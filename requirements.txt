@@ -1,0 +1,29 @@
+# Layout-Aware PDF Retrieval MVP
+numpy==1.24.4
+setuptools==69.5.1
+pymupdf==1.24.14
+paddlepaddle==3.0.0
+paddleocr==3.0.0
+opencv-python==4.8.0.76
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+Pillow>=10.0.0
+pyyaml>=6.0
+tabulate>=0.9.0
+
+# Path A: DocLayout-YOLO layout detection
+doclayout-yolo>=0.0.4
+huggingface_hub==0.24.7
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Optional local Qwen3-VL refinement through Transformers.
+# OpenRouter VLM refinement uses Python stdlib urllib + OPENROUTER_API_KEY.
+transformers==4.44.2
+tokenizers==0.19.1
+accelerate>=1.1.0
+qwen-vl-utils>=0.0.8
+
+# DocLayNet benchmark (leaderboard mAP)
+datasets>=2.14.0
+pycocotools>=2.0.7

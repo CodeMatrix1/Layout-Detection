@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+outputs/
+reports/
+.DS_Store
+*.log
+weights/
+data/
+
+# Keep sample PDFs; ignore large external datasets
+data/pdfs/*.pdf
+!data/pdfs/.gitkeep
