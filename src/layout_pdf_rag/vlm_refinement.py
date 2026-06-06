@@ -13,6 +13,16 @@ import re
 from io import BytesIO
 from typing import Any
 
+# Import torch early to avoid DLL conflicts with paddle
+try:
+    import torch  # noqa: F401
+except ImportError:
+    pass
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 ALLOWED_DOCLAYNET_CLASSES = [
     "Caption",
@@ -531,6 +541,11 @@ class FireworksVLRefiner:
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/137.0 Safari/537.36"
+                ),
                 "HTTP-Referer": "https://github.com/capra/RAG-project",
                 "X-Title": "layout-pdf-rag-doclaynet-refinement",
             },
@@ -548,6 +563,8 @@ class FireworksVLRefiner:
                 body = response.read().decode("utf-8")
         except urllib.error.HTTPError as exc:
             error_body = exc.read().decode("utf-8", errors="replace")
+            print("ERROR BODY:")
+            print(error_body)
             raise RuntimeError(f"Fireworks request failed: {exc.code} {error_body}") from exc
 
         completion = json.loads(body)

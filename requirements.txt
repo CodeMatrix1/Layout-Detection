@@ -19,6 +19,7 @@ torchvision>=0.15.0
 
 # Optional local Qwen3-VL refinement through Transformers.
 # OpenRouter VLM refinement uses Python stdlib urllib + OPENROUTER_API_KEY.
+python-dotenv
 transformers==4.44.2
 tokenizers==0.19.1
 accelerate>=1.1.0
