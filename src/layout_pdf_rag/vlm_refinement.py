@@ -40,85 +40,103 @@ ALLOWED_DOCLAYNET_CLASSES = [
 
 ALLOWED_ACTIONS = ["remove", "modify"]
 
-ALLOWED_BBOX_ADJUSTMENTS = [
-    "keep_original",
-    "snap_to_ocr_union",
-    "expand_to_include_lines",
-    "shrink_to_visible_text",
-    "union",
-]
-
-VLM_LAYOUT_REFINEMENT_PROMPT = """You refine document-layout detector predictions.
-
-You are given a full page image with candidate layout boxes drawn on it and
-candidate box metadata. You must return a strict JSON object only.
-
-Important rules:
-- Do not use any ground-truth labels or evaluation results.
-- Do not create new boxes.
-- Do not output raw pixel coordinates.
-- Use only the allowed DocLayNet classes.
-- Only review the listed candidate boxes. Other visible boxes are context only.
-- Return only decisions that change the detector output.
-- If a candidate is already correct, omit it. Do not output keep decisions.
-- Use modify only when the existing box is spatially usable but its class is
-  wrong, such as Text vs Caption, Text vs Section-header, or Text vs Page-header.
-- Do not remove a candidate merely because it is low confidence.
-- Use remove only when the candidate has overlaps_with entries and is clearly
-  duplicate or spurious. Never remove a low-confidence-only candidate.
-- Use OCR fields when present. The ocr_text belongs to that candidate box and
-  should help distinguish Caption, Footnote, Page-header, Page-footer, Title,
-  Section-header, and ordinary Text. Do not infer missing OCR text as evidence
-  that the visual box is wrong.
-- Ignore the VLM confidence for detector ranking; confidence is only a
-  self-check field in the returned JSON.
-- Use the full page context for page-header, page-footer, caption, title,
-  section-header, and text decisions.
-- Prefer no decision when uncertain.
-
-Allowed DocLayNet classes:
-Caption, Footnote, Formula, List-item, Page-footer, Page-header, Picture,
-Section-header, Table, Text, Title.
-
-DocLayNet class descriptions:
-- Caption: Short explanatory text tied to a nearby picture, table, formula, or
-  figure; often above or below the referenced object.
-- Footnote: Small note text near the bottom of the page or below content, often
-  referenced by symbols/numbers.
-- Formula: Mathematical equation or formula block, not ordinary paragraph text.
-- List-item: A bullet, numbered, or indented list entry.
-- Page-footer: Repeated page-bottom material such as page number, running
-  footer, copyright, or document footer line.
-- Page-header: Repeated page-top material such as running title, document
-  section trail, or header line.
-- Picture: Photograph, chart image, logo, illustration, map, or non-text visual.
-- Section-header: Local section/subsection heading inside the page body.
-- Table: Grid, financial statement, tabular rows/columns, or table-like
-  aligned data.
-- Text: Ordinary paragraph/body prose.
-- Title: Main document/page title, usually prominent and not merely a local
-  section heading.
-
-Allowed actions:
-remove, modify.
-
-Allowed bbox_adjustment values:
-keep_original, snap_to_ocr_union, expand_to_include_lines,
-shrink_to_visible_text, union.
-
-Return this JSON shape:
-{
-  "decisions": [
-    {
-      "box_id": "string",
-      "action": "remove|modify",
-      "class_name": "one allowed DocLayNet class",
-      "confidence": 0.0,
-      "bbox_adjustment": "keep_original|snap_to_ocr_union|expand_to_include_lines|shrink_to_visible_text|union|null",
-      "reason": "short reason"
-    }
-  ]
+ALLOWED_VLM_CLASS_FLIPS: set[tuple[str, str]] = {
+    ("Text", "Caption"),
+    ("Text", "Page-footer"),
+    ("Text", "Section-header"),
+    ("Caption", "Text"),
+    ("Caption", "Section-header"),
+    ("Page-footer", "Text"),
+    ("Page-header", "Text"),
+    ("Section-header", "Text"),
+    ("Section-header", "Page-header"),
+    ("Section-header", "Caption"),
 }
+
+
+def _format_allowed_class_flips() -> str:
+    """Format enforceable modify flips for the system prompt."""
+    return ", ".join(f"{src}->{dst}" for src, dst in sorted(ALLOWED_VLM_CLASS_FLIPS))
+
+
+VLM_LAYOUT_REFINEMENT_PROMPT = f"""You are a document layout correction specialist. Your job is to fix \
+misclassified regions detected by an automated layout detector. The detector is \
+generally correct about box position and size — your only job is to fix wrong \
+class labels and remove clear duplicates. Never create new boxes or output \
+coordinates.
+
+## What you receive
+- A full page image with candidate boxes drawn and labelled with their box_id
+- Metadata for each candidate box including its current class, position, and OCR text
+- Other boxes visible on the image are context only — do not review them
+
+## What you must output
+A JSON object with a "decisions" array. Include only boxes that need changing. \
+Omit any box that is already correct — silence means correct.
+
+## Decision types
+
+### modify — fix a wrong class label
+Use when the box position is fine but the class is wrong.
+Only these class changes are permitted:
+{_format_allowed_class_flips()}
+
+Do NOT modify: Picture, Table, Formula, List-item — these are structural and \
+position-dependent. A wrong label on these requires geometry changes, not label changes.
+
+### remove — delete a duplicate
+Strictly Use ONLY when overlaps_with is non-empty AND the box is clearly a duplicate or \
+ghost of another box. Never remove a box just because confidence is low — a \
+low-confidence correct detection is still correct.
+
+## How to use OCR text
+ocr_text is the text extracted from inside that specific box. Use it actively:
+- Starts with "Fig.", "Figure", "Table", "Eq." or similar → Caption
+- Footnote marker (*, †, ¹, ²) or very small text near column bottom → Footnote
+- Page number, short line at very top or very bottom of page → Page-header or Page-footer
+- Bold/larger text that introduces a subsection → Section-header
+- Single prominent line, largest text on page, appears once → Title
+- Everything else that is prose → Text
+If ocr_text is absent, rely on visual position and context. Absence of OCR is \
+not evidence the box is wrong.
+
+## Caption vs Text — the hardest distinction:
+- A short line describing a person's name, designation etc 
+ in a Picture box IS a Caption
+- Body paragraphs that happen to be short are NOT Captions.
+- When uncertain between Caption and Text, leave as-is (no decision).
+
+## Title vs Section-header
+- Title: one per page, document or chapter level, visually dominant
+- Section-header: multiple can appear per page, introduces a local subsection
+- If you see more than one Title candidate on the same page, the less prominent \
+  one is almost certainly Section-header
+
+## Decision rules — apply in order
+1. If the box class is already correct → omit it, say nothing
+2. If the box is in overlaps_with and is a clear duplicate → remove
+3. If the class is wrong and the flip is in the allowed list → modify
+4. If uncertain → omit, do not guess
+
+## Output format
+Return only this JSON, no markdown, no preamble, No chain of thought, No explanations, No analysis:
+{{
+  "decisions": [
+    {{
+      "box_id": "b3",
+      "action": "modify",
+      "class_name": "Caption",
+      "reason": "OCR starts with 'Figure 2.' — short text below a picture"
+    }},
+    {{
+      "box_id": "b7",
+      "action": "remove",
+      "reason": "Duplicate Text box, fully overlaps b2 with identical OCR"
+    }}
+  ]
+}}
+
+If no boxes need changing, return: {{"decisions": []}}
 """
 
 
@@ -130,35 +148,32 @@ VLM_LAYOUT_REFINEMENT_SCHEMA: dict[str, Any] = {
         "decisions": {
             "type": "array",
             "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": [
-                    "box_id",
-                    "action",
-                    "class_name",
-                    "confidence",
-                    "bbox_adjustment",
-                    "reason",
-                ],
-                "properties": {
-                    "box_id": {"type": "string"},
-                    "action": {"type": "string", "enum": ALLOWED_ACTIONS},
-                    "class_name": {
-                        "type": "string",
-                        "enum": ALLOWED_DOCLAYNET_CLASSES,
-                    },
-                    "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
-                    "bbox_adjustment": {
-                        "anyOf": [
-                            {"type": "null"},
-                            {
+                "oneOf": [
+                    {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["box_id", "action", "class_name", "reason"],
+                        "properties": {
+                            "box_id": {"type": "string", "pattern": "^b\\d+$"},
+                            "action": {"const": "modify"},
+                            "class_name": {
                                 "type": "string",
-                                "enum": ALLOWED_BBOX_ADJUSTMENTS,
+                                "enum": ALLOWED_DOCLAYNET_CLASSES,
                             },
-                        ]
+                            "reason": {"type": "string"},
+                        },
                     },
-                    "reason": {"type": "string"},
-                },
+                    {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["box_id", "action", "reason"],
+                        "properties": {
+                            "box_id": {"type": "string", "pattern": "^b\\d+$"},
+                            "action": {"const": "remove"},
+                            "reason": {"type": "string"},
+                        },
+                    },
+                ],
             },
         },
     },
@@ -176,19 +191,10 @@ def build_vlm_refinement_user_prompt(
     """Build the text payload to send alongside the full page image."""
     source_text = ", ".join(candidate_sources or ["overlap", "low_confidence"])
     return (
-        "Refine these full-page layout prediction candidates for DocLayNet scoring.\n"
         f"Page index: {page_index}\n"
         f"Page size: {page_width}x{page_height}\n"
         f"Candidate selection reasons: {source_text}\n"
-        "Candidate boxes are detector predictions only, not ground truth.\n"
-        "The full page image has candidate boxes drawn with their box_id labels.\n"
-        "Output only modify/remove decisions. Omit correct boxes entirely.\n"
-        "Remove only candidates with non-empty overlaps_with that are clearly "
-        "duplicate/spurious. Never remove low-confidence-only candidates.\n"
-        "Use modify only to change a candidate's DocLayNet class.\n"
-        "Use ocr_text when present, but do not modify when visual evidence and "
-        "OCR are ambiguous.\n"
-        f"Candidate boxes:\n{candidate_boxes}"
+        f"Candidate boxes:\n{json.dumps(candidate_boxes, indent=2)}"
     )
 
 
@@ -234,28 +240,61 @@ def _decisions_from_text(text: str) -> list[dict[str, Any]]:
             r'"?class_name"?\s*:\s*"?(Caption|Footnote|Formula|List-item|Page-footer|Page-header|Picture|Section-header|Table|Text|Title)"?',
             chunk,
         )
-        decisions.append(
-            {
-                "box_id": box_match.group(1),
-                "action": action_match.group(1),
-                "class_name": class_match.group(1) if class_match else "Text",
-                "confidence": 0.0,
-                "bbox_adjustment": None,
-                "reason": "recovered from malformed VLM JSON",
-            }
-        )
+        decision: dict[str, Any] = {
+            "box_id": box_match.group(1),
+            "action": action_match.group(1),
+            "reason": "recovered from malformed VLM JSON",
+        }
+        if action_match.group(1) == "modify":
+            decision["class_name"] = class_match.group(1) if class_match else "Text"
+        decisions.append(decision)
     return decisions
 
 
-def parse_vlm_json(text: str) -> dict[str, Any] | list[dict[str, Any]]:
+def _coerce_response_text(content: Any) -> str:
+    """Normalize VLM message content to a string."""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict):
+                text = item.get("text")
+                if text:
+                    parts.append(str(text))
+        return "\n".join(parts)
+    return str(content)
+
+
+def _normalize_vlm_plan(parsed: Any) -> dict[str, Any] | list[dict[str, Any]]:
+    """Ensure decision plans always expose a list under decisions."""
+    if isinstance(parsed, dict):
+        decisions = parsed.get("decisions")
+        if decisions is None:
+            return {**parsed, "decisions": []}
+        if not isinstance(decisions, list):
+            return {**parsed, "decisions": []}
+    return parsed
+
+
+def parse_vlm_json(text: str | None) -> dict[str, Any] | list[dict[str, Any]]:
     """Extract JSON decisions from a VLM response without crashing evaluation."""
+    text = _coerce_response_text(text)
+    if not text.strip():
+        print("[vlm] empty VLM response; treating as no decisions")
+        return {"decisions": []}
+
     candidate = _extract_json_candidate(text)
     try:
-        return json.loads(candidate)
+        return _normalize_vlm_plan(json.loads(candidate))
     except json.JSONDecodeError as first_error:
         repaired = _repair_common_json_issues(candidate)
         try:
-            return json.loads(repaired)
+            return _normalize_vlm_plan(json.loads(repaired))
         except json.JSONDecodeError:
             decisions = _decisions_from_text(candidate)
             if decisions:
@@ -485,7 +524,7 @@ class OpenRouterQwenVLRefiner:
             raise RuntimeError(f"OpenRouter request failed: {exc.code} {error_body}") from exc
 
         completion = json.loads(body)
-        text = completion["choices"][0]["message"]["content"]
+        text = _coerce_response_text(completion["choices"][0]["message"].get("content"))
 
         if self.debug:
             print(f"[vlm] OpenRouter response received chars={len(text)}")
@@ -568,7 +607,16 @@ class FireworksVLRefiner:
             raise RuntimeError(f"Fireworks request failed: {exc.code} {error_body}") from exc
 
         completion = json.loads(body)
-        text = completion["choices"][0]["message"]["content"]
+        message = completion["choices"][0]["message"]
+
+        text = (
+            message.get("content")
+            or message.get("reasoning_content")
+            or ""
+        )
+        
+        print("TEXT LENGTH:", len(text))
+        print(text[:1000])
 
         if self.debug:
             print(f"[vlm] Fireworks response received chars={len(text)}")
@@ -635,9 +683,85 @@ class OllamaVLRefiner:
             ) from exc
 
         completion = json.loads(body)
-        text = completion.get("response", "")
+        text = _coerce_response_text(completion.get("response"))
 
         if self.debug:
             print(f"[vlm] Ollama response received chars={len(text)}")
+
+        return parse_vlm_json(text)
+
+
+class HuggingFaceRemoteVLRefiner:
+    """Call a Hugging Face Inference Provider VLM and parse its JSON plan."""
+
+    def __init__(
+        self,
+        model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct",
+        *,
+        inference_provider: str = "auto",
+        token: str | None = None,
+        max_new_tokens: int = 512,
+        timeout: float = 120.0,
+        debug: bool = False,
+    ) -> None:
+        self.model_id = model_id
+        self.inference_provider = inference_provider or "auto"
+        self.token = token or os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACEHUB_API_TOKEN")
+        self.max_new_tokens = int(max_new_tokens)
+        self.timeout = float(timeout)
+        self.debug = debug
+        self._client = None
+        if not self.token:
+            raise ValueError(
+                "HF_TOKEN or HUGGINGFACEHUB_API_TOKEN is required for provider=huggingface-remote"
+            )
+
+    def _client_instance(self):
+        """Lazy-init the Hugging Face InferenceClient."""
+        if self._client is None:
+            from huggingface_hub import InferenceClient
+
+            self._client = InferenceClient(
+                model=self.model_id,
+                provider=self.inference_provider,
+                token=self.token,
+                timeout=self.timeout,
+            )
+        return self._client
+
+    def refine(self, image, prompt: str) -> dict[str, Any]:
+        """Ask a hosted HF VLM to refine one page image and return parsed JSON."""
+        client = self._client_instance()
+        messages = [
+            {"role": "system", "content": VLM_LAYOUT_REFINEMENT_PROMPT},
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": _image_to_data_url(image)}},
+                    {"type": "text", "text": prompt},
+                ],
+            },
+        ]
+
+        if self.debug:
+            print(
+                "[vlm] sending HuggingFace remote request "
+                f"model={self.model_id} inference_provider={self.inference_provider} "
+                f"max_tokens={self.max_new_tokens}"
+            )
+
+        try:
+            output = client.chat_completion(
+                messages=messages,
+                max_tokens=self.max_new_tokens,
+                temperature=0,
+            )
+        except Exception as exc:
+            raise RuntimeError(f"HuggingFace remote request failed: {exc}") from exc
+
+        text = _coerce_response_text(output.choices[0].message.content)
+
+        if self.debug:
+            print(f"[vlm] HuggingFace remote response received chars={len(text)}")
 
         return parse_vlm_json(text)

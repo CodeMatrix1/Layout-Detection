@@ -1,0 +1,22 @@
+{
+  "mAP_50_95": 0.49755107976593743,
+  "AP50": 0.6112818533554644,
+  "mAP_50_95_pct": 49.75510797659374,
+  "AP50_pct": 61.12818533554643,
+  "num_gt_annotations": 616,
+  "num_predictions": 615,
+  "AP_Caption": 0.42837248813433937,
+  "AP_Footnote": 0.0,
+  "AP_Formula": 0.0,
+  "AP_List-item": 0.747335551132144,
+  "AP_Page-footer": 0.4703736838983053,
+  "AP_Page-header": 0.4336307048865673,
+  "AP_Picture": 0.684654972543966,
+  "AP_Section-header": 0.4051827757171558,
+  "AP_Table": 0.661942886638609,
+  "AP_Text": 0.6464666549423501,
+  "AP_Title": 0.0,
+  "split": "val",
+  "num_images": 50,
+  "leaderboard_metric": 49.75510797659374
+}

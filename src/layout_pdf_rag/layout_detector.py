@@ -39,6 +39,7 @@ class LayoutDetector:
         self,
         model_path: str | Path | None = None,
         conf_threshold: float = 0.25,
+        iou_threshold: float = 0.45,
         imgsz: int = 1024,
         device: str = "cpu",
         hf_repo: str | None = None,
@@ -48,6 +49,7 @@ class LayoutDetector:
         self.conf_threshold = conf_threshold
         self.imgsz = imgsz
         self.device = device
+        self.iou_threshold = iou_threshold
         self.hf_repo = hf_repo or self.DEFAULT_HF_REPO
         self.hf_filename = hf_filename
         self._model = None
@@ -112,7 +114,10 @@ class LayoutDetector:
             imgsz=self.imgsz,
             conf=self.conf_threshold,
             device=self.device,
-            verbose=False,
+            iou=0.45,          # Prevent over-suppression of nested boxes
+            half=True,         # FP16 for ~2x speed on modern GPUs
+            augment=False,     # TTA adds latency; not needed for documents
+            agnostic_nms=False # Keep class-aware NMS for layout classes
         )
         if not results:
             return []

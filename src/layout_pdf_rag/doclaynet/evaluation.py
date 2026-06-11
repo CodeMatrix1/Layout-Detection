@@ -166,21 +166,24 @@ def run_doclaynet_detection_eval(
     gt_coco = build_coco_gt_from_samples(samples)
     all_predictions: list[dict] = []
     detector_predictions: list[dict] = []
-    vlm_class_changes: dict[str, list[str]] = {}
+    vlm_class_changes: dict[str, list[dict[str, Any]]] = {}
+    vlm_candidates_by_image: dict[str, dict[str, Any]] = {}
+    vlm_errors: dict[str, str] = {}
     confusion: Counter[tuple[int, int]] = Counter()
     refinement_cfg = refinement_config or {}
     ocr_cfg = refinement_cfg.get("ocr", {})
     use_vlm_ocr_context = bool(refinement_cfg.get("vlm_ocr_context", True))
-    use_vlm = bool(refinement_cfg.get("vlm", {}).get("enabled", False))
+    refinement_enabled = bool(refinement_cfg.get("enabled", False))
     ocr_extractor = (
         OCRExtractor(
             lang=ocr_cfg.get("lang", "en"),
             use_angle_cls=ocr_cfg.get("use_angle_cls", True),
             min_confidence=ocr_cfg.get("min_confidence", 0.5),
         )
-        if use_vlm and use_vlm_ocr_context
+        if refinement_enabled and use_vlm_ocr_context
         else None
     )
+    vlm_inputs_dir = Path(output_dir) / "vlm_inputs" if output_dir and refinement_enabled else None
     ocr_disabled_after_error = False
 
     for img_idx, sample in enumerate(samples):
@@ -216,15 +219,44 @@ def run_doclaynet_detection_eval(
             overlay_dir = Path(output_dir) / "overlays"
             _save_sample_overlay(overlay_dir, sample, bgr, detector_regions)
 
-        image_class_changes: list[str] = []
-        refined_regions = refine_detected_regions(
-            regions,
-            pages=[page],
-            config=refinement_config,
-            ocr_lines=ocr_lines,
-            class_changes=image_class_changes,
+        image_key = f"{image_id}:{sample.image_path.name}"
+        image_class_changes: list[dict[str, Any]] = []
+        image_vlm_candidates: list[dict[str, Any]] = []
+        try:
+            refined_regions = refine_detected_regions(
+                regions,
+                pages=[page],
+                config=refinement_config,
+                ocr_lines=ocr_lines,
+                class_changes=image_class_changes,
+                vlm_candidates=image_vlm_candidates,
+                vlm_inputs_dir=vlm_inputs_dir,
+                vlm_input_basename=image_key.replace(":", "_"),
+            )
+        except Exception as exc:
+            print(
+                f"Warning: refinement failed for image {image_id} "
+                f"({sample.image_path.name}); using detector output. Error: {exc}"
+            )
+            refined_regions = detector_regions
+            image_class_changes = []
+            image_vlm_candidates = []
+            vlm_errors[image_key] = str(exc)
+        image_candidate_records: list[dict[str, Any]] = []
+        for call in image_vlm_candidates:
+            image_candidate_records.extend(call.get("candidates", []))
+        candidate_count = len(image_candidate_records)
+        print(
+            f"  image {image_id} ({sample.image_path.name}): "
+            f"vlm_candidates={candidate_count}"
         )
-        vlm_class_changes[f"{image_id}:{sample.image_path.name}"] = image_class_changes
+        vlm_class_changes[image_key] = image_class_changes
+        vlm_candidates_by_image[image_key] = {
+            "image_id": image_id,
+            "filename": sample.image_path.name,
+            "candidate_count": candidate_count,
+            "vlm_candidates": image_candidate_records,
+        }
         if print_boundaries:
             _print_sample_boundaries(image_id, sample, refined_regions)
         if output_dir and save_overlays:
@@ -257,6 +289,12 @@ def run_doclaynet_detection_eval(
         (output_dir / "doclaynet_vlm_class_changes.json").write_text(
             json.dumps(vlm_class_changes, indent=2), encoding="utf-8"
         )
+        (output_dir / "doclaynet_vlm_candidates.json").write_text(
+            json.dumps(vlm_candidates_by_image, indent=2), encoding="utf-8"
+        )
+        (output_dir / "doclaynet_vlm_errors.json").write_text(
+            json.dumps(vlm_errors, indent=2), encoding="utf-8"
+        )
         (output_dir / "doclaynet_gt_coco.json").write_text(
             json.dumps(gt_coco, indent=2), encoding="utf-8"
         )
@@ -288,6 +326,8 @@ def run_doclaynet_detection_eval(
         "predictions": all_predictions,
         "detector_predictions": detector_predictions,
         "vlm_class_changes": vlm_class_changes,
+        "vlm_candidates": vlm_candidates_by_image,
+        "vlm_errors": vlm_errors,
         "confusion": _confusion_payload(confusion),
     }
 

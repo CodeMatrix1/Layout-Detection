@@ -1,0 +1,1716 @@
+{
+  "1:0.png": {
+    "image_id": 1,
+    "filename": "0.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b4",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "for the year ended 30 June",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "2:1.png": {
+    "image_id": 2,
+    "filename": "1.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b11",
+        "class_name": "Page-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "center",
+        "ocr_text": "Management's Discussion and Analysis of Financial Condition and Results of Operations",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "3:2.png": {
+    "image_id": 3,
+    "filename": "2.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b0",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "4:3.png": {
+    "image_id": 4,
+    "filename": "3.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "5:4.png": {
+    "image_id": 5,
+    "filename": "4.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b14",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "notes to consolidated financial statements",
+        "overlaps_with": [
+          "b16"
+        ]
+      },
+      {
+        "box_id": "b16",
+        "class_name": "Page-header",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "notes to consolidated financial statements",
+        "overlaps_with": [
+          "b14"
+        ]
+      }
+    ]
+  },
+  "6:5.png": {
+    "image_id": 6,
+    "filename": "5.png",
+    "candidate_count": 4,
+    "vlm_candidates": [
+      {
+        "box_id": "b4",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Additions to property, plant and equipment (by location of assets)",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b5",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Total external assets*",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b6",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "2003",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b7",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "2003",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "7:6.png": {
+    "image_id": 7,
+    "filename": "6.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b11",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "*: Includes acquisition of land for devekopment, capital expenditure on investment properties and acquisition of plant and equipment.",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "8:7.png": {
+    "image_id": 8,
+    "filename": "7.png",
+    "candidate_count": 5,
+    "vlm_candidates": [
+      {
+        "box_id": "b11",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "President & Chief Executive Officer Sammie D. Dixon, Jr.",
+        "overlaps_with": [
+          "b16"
+        ]
+      },
+      {
+        "box_id": "b13",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Presidenr & Chief Executive Officer Ronnie E Marchant",
+        "overlaps_with": [
+          "b15"
+        ]
+      },
+      {
+        "box_id": "b15",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Presidenr & Chief Executive Officer Ronnie E Marchant",
+        "overlaps_with": [
+          "b13"
+        ]
+      },
+      {
+        "box_id": "b16",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "President & Chief Executive Officer Sammie D. Dixon, Jr.",
+        "overlaps_with": [
+          "b11"
+        ]
+      },
+      {
+        "box_id": "b17",
+        "class_name": "Section-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "ABC BANCORP SUBSIDIARY BANKS",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "9:8.png": {
+    "image_id": 9,
+    "filename": "8.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b10",
+        "class_name": "Page-footer",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "[46]",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "10:9.png": {
+    "image_id": 10,
+    "filename": "9.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b7",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "The prior year amounts include retention payments made to senior executives in July 2oo2.",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "11:10.png": {
+    "image_id": 11,
+    "filename": "10.png",
+    "candidate_count": 6,
+    "vlm_candidates": [
+      {
+        "box_id": "b16",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Ciry Presidenr - Barbour County Jerry Gulledge",
+        "overlaps_with": [
+          "b19"
+        ]
+      },
+      {
+        "box_id": "b17",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Presidenr & Chief Execuative Officer Harris O. Pittman, III",
+        "overlaps_with": [
+          "b18"
+        ]
+      },
+      {
+        "box_id": "b18",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Presidenr & Chief Execuative Officer Harris O. Pittman, III",
+        "overlaps_with": [
+          "b17"
+        ]
+      },
+      {
+        "box_id": "b19",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Ciry Presidenr - Barbour County Jerry Gulledge",
+        "overlaps_with": [
+          "b16"
+        ]
+      },
+      {
+        "box_id": "b20",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "President & Chief Execwtive Officer John C. Mosely",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b21",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Directors",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "12:11.png": {
+    "image_id": 12,
+    "filename": "11.png",
+    "candidate_count": 14,
+    "vlm_candidates": [
+      {
+        "box_id": "b26",
+        "class_name": "Caption",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "Australians vote to retain the constitutional monarchy, rejecting proposing an Auustralian republic.",
+        "overlaps_with": [
+          "b37"
+        ]
+      },
+      {
+        "box_id": "b28",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "November 1999 Judge finds Mierosoft to be a monopoly.",
+        "overlaps_with": [
+          "b40"
+        ]
+      },
+      {
+        "box_id": "b29",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "August 1999 Yeltsin replaces Prime Minister Stepashin with Vadimir Putin.",
+        "overlaps_with": [
+          "b31"
+        ]
+      },
+      {
+        "box_id": "b30",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Richard G Humphry Ao FCA, AAIB, MACS, age 64 Managing Director",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b31",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "August 1999 Yeltsin replaces Prime Minister Stepashin with Vadimir Putin.",
+        "overlaps_with": [
+          "b29"
+        ]
+      },
+      {
+        "box_id": "b32",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Michael H Shepherd FSlA, age 53 Vice Chairman and independent non-executive direetor",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b33",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b34",
+        "class_name": "Section-header",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "December 1999",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b35",
+        "class_name": "Section-header",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "September 1999",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b36",
+        "class_name": "Caption",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "December 1999 New Nortihcrn Ireland government begins seif-rule for first time in 2s years.",
+        "overlaps_with": [
+          "b38"
+        ]
+      },
+      {
+        "box_id": "b37",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "Australians vote to retain the constitutional monarchy, rejecting proposing an Auustralian republic.",
+        "overlaps_with": [
+          "b26"
+        ]
+      },
+      {
+        "box_id": "b38",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "December 1999 New Nortihcrn Ireland government begins seif-rule for first time in 2s years.",
+        "overlaps_with": [
+          "b36"
+        ]
+      },
+      {
+        "box_id": "b39",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "July 1999",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b40",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "November 1999 Judge finds Mierosoft to be a monopoly.",
+        "overlaps_with": [
+          "b28"
+        ]
+      }
+    ]
+  },
+  "13:12.png": {
+    "image_id": 13,
+    "filename": "12.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b3",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "for the year ended 30 june",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "14:13.png": {
+    "image_id": 14,
+    "filename": "13.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "15:14.png": {
+    "image_id": 15,
+    "filename": "14.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "16:15.png": {
+    "image_id": 16,
+    "filename": "15.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "17:16.png": {
+    "image_id": 17,
+    "filename": "16.png",
+    "candidate_count": 10,
+    "vlm_candidates": [
+      {
+        "box_id": "b31",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "ASX beoins development of a managed funds transaction processing system, to be called ASx FundConnect.",
+        "overlaps_with": [
+          "b40"
+        ]
+      },
+      {
+        "box_id": "b32",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Chris Hamilton Executive General Manager. Ciearing and Settlement",
+        "overlaps_with": [
+          "b43"
+        ]
+      },
+      {
+        "box_id": "b33",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "ASX/SGX co-trading link goes lIive, with 50 securities available tor trading in each market.",
+        "overlaps_with": [
+          "b42"
+        ]
+      },
+      {
+        "box_id": "b37",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Karen Hamilton Exeeutive General Manager. Issuers and Market Integrity",
+        "overlaps_with": [
+          "b39"
+        ]
+      },
+      {
+        "box_id": "b38",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b39",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Karen Hamilton Exeeutive General Manager. Issuers and Market Integrity",
+        "overlaps_with": [
+          "b37"
+        ]
+      },
+      {
+        "box_id": "b40",
+        "class_name": "Caption",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "ASX beoins development of a managed funds transaction processing system, to be called ASx FundConnect.",
+        "overlaps_with": [
+          "b31"
+        ]
+      },
+      {
+        "box_id": "b41",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "November 2001 Australian PM John Howard wins third term of office.",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b42",
+        "class_name": "Caption",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "ASX/SGX co-trading link goes lIive, with 50 securities available tor trading in each market.",
+        "overlaps_with": [
+          "b33"
+        ]
+      },
+      {
+        "box_id": "b43",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Chris Hamilton Executive General Manager. Ciearing and Settlement",
+        "overlaps_with": [
+          "b32"
+        ]
+      }
+    ]
+  },
+  "18:17.png": {
+    "image_id": 18,
+    "filename": "17.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b18",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Other chemical businesses",
+        "overlaps_with": [
+          "b20"
+        ]
+      },
+      {
+        "box_id": "b20",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Other chemical businesses",
+        "overlaps_with": [
+          "b18"
+        ]
+      }
+    ]
+  },
+  "19:18.png": {
+    "image_id": 19,
+    "filename": "18.png",
+    "candidate_count": 4,
+    "vlm_candidates": [
+      {
+        "box_id": "b2",
+        "class_name": "Page-footer",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "Anne Macdonald, Control Manager Business Support Services",
+        "overlaps_with": [
+          "b4"
+        ]
+      },
+      {
+        "box_id": "b3",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "We the in strike oil can't Wait back",
+        "overlaps_with": [
+          "b5"
+        ]
+      },
+      {
+        "box_id": "b4",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "Anne Macdonald, Control Manager Business Support Services",
+        "overlaps_with": [
+          "b2"
+        ]
+      },
+      {
+        "box_id": "b5",
+        "class_name": "Title",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "We the in strike oil can't Wait back",
+        "overlaps_with": [
+          "b3"
+        ]
+      }
+    ]
+  },
+  "20:19.png": {
+    "image_id": 20,
+    "filename": "19.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "21:20.png": {
+    "image_id": 21,
+    "filename": "20.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "22:21.png": {
+    "image_id": 22,
+    "filename": "21.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "23:22.png": {
+    "image_id": 23,
+    "filename": "22.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "24:23.png": {
+    "image_id": 24,
+    "filename": "23.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "25:24.png": {
+    "image_id": 25,
+    "filename": "24.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b11",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Biophotonics: Finding life-saving answers quickly",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "26:25.png": {
+    "image_id": 26,
+    "filename": "25.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b11",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Civil Service College, Singapore",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "27:26.png": {
+    "image_id": 27,
+    "filename": "26.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "28:27.png": {
+    "image_id": 28,
+    "filename": "27.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b3",
+        "class_name": "Table",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "The Company Consolidated 00 2003 2003 $000 $000 12 Investments accounted for using the equity method",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b4",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Details of the investment in associate, ASX Perpetual Registrars Limited (APRL), are as follows:",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "29:28.png": {
+    "image_id": 29,
+    "filename": "28.png",
+    "candidate_count": 24,
+    "vlm_candidates": [
+      {
+        "box_id": "b4",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Kevin T. Knight, 48 Executive Vice President, Chairman and Chief Executive Officer of Nordstrom fsb, President of Nordstrom Credit, Inc.",
+        "overlaps_with": [
+          "b28"
+        ]
+      },
+      {
+        "box_id": "b6",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Daniel F. Little. 42 Executive Vice President and Chief Administrative Officer",
+        "overlaps_with": [
+          "b29"
+        ]
+      },
+      {
+        "box_id": "b7",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Mark S. Brashear. 42 Executive Vice President and President, Faconnable",
+        "overlaps_with": [
+          "b27"
+        ]
+      },
+      {
+        "box_id": "b8",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Erik B. Nordstrom, 40 Executive Vice President, Full-line Stores",
+        "overlaps_with": [
+          "b26"
+        ]
+      },
+      {
+        "box_id": "b10",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Laurie M. Black, 45 Executive Vice President and President, Nordstron Rack",
+        "overlaps_with": [
+          "b24"
+        ]
+      },
+      {
+        "box_id": "b11",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Linda Toschi Finn, 56 Executive Vice President, Marketing",
+        "overlaps_with": [
+          "b25"
+        ]
+      },
+      {
+        "box_id": "b12",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Michael G. Koppel. 47 Executive Vice President and Chief Financial Officer",
+        "overlaps_with": [
+          "b23"
+        ]
+      },
+      {
+        "box_id": "b13",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "James H. Bromley. 40 Executive Vice President and President, Nordstrom Direct",
+        "overlaps_with": [
+          "b22"
+        ]
+      },
+      {
+        "box_id": "b14",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Peter E. Nordstrom, 42 Executive Vice President and President. Full-line Stores",
+        "overlaps_with": [
+          "b20"
+        ]
+      },
+      {
+        "box_id": "b15",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "James R.O'Neal 45 Executive Vice President and President, Nordstrom Preduct Group",
+        "overlaps_with": [
+          "b19"
+        ]
+      },
+      {
+        "box_id": "b16",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Delena M. Sunday. 43 Executive Vice President, Human Resources and Diversity AFfairs",
+        "overlaps_with": [
+          "b17"
+        ]
+      },
+      {
+        "box_id": "b17",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Delena M. Sunday. 43 Executive Vice President, Human Resources and Diversity AFfairs",
+        "overlaps_with": [
+          "b16"
+        ]
+      },
+      {
+        "box_id": "b18",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Blake W. Nordstrom. 43 President",
+        "overlaps_with": [
+          "b21"
+        ]
+      },
+      {
+        "box_id": "b19",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "James R.O'Neal 45 Executive Vice President and President, Nordstrom Preduct Group",
+        "overlaps_with": [
+          "b15"
+        ]
+      },
+      {
+        "box_id": "b20",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Peter E. Nordstrom, 42 Executive Vice President and President. Full-line Stores",
+        "overlaps_with": [
+          "b14"
+        ]
+      },
+      {
+        "box_id": "b21",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Blake W. Nordstrom. 43 President",
+        "overlaps_with": [
+          "b18"
+        ]
+      },
+      {
+        "box_id": "b22",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "James H. Bromley. 40 Executive Vice President and President, Nordstrom Direct",
+        "overlaps_with": [
+          "b13"
+        ]
+      },
+      {
+        "box_id": "b23",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Michael G. Koppel. 47 Executive Vice President and Chief Financial Officer",
+        "overlaps_with": [
+          "b12"
+        ]
+      },
+      {
+        "box_id": "b24",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Laurie M. Black, 45 Executive Vice President and President, Nordstron Rack",
+        "overlaps_with": [
+          "b10"
+        ]
+      },
+      {
+        "box_id": "b25",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Linda Toschi Finn, 56 Executive Vice President, Marketing",
+        "overlaps_with": [
+          "b11"
+        ]
+      },
+      {
+        "box_id": "b26",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Erik B. Nordstrom, 40 Executive Vice President, Full-line Stores",
+        "overlaps_with": [
+          "b8"
+        ]
+      },
+      {
+        "box_id": "b27",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Mark S. Brashear. 42 Executive Vice President and President, Faconnable",
+        "overlaps_with": [
+          "b7"
+        ]
+      },
+      {
+        "box_id": "b28",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Kevin T. Knight, 48 Executive Vice President, Chairman and Chief Executive Officer of Nordstrom fsb, President of Nordstrom Credit, Inc.",
+        "overlaps_with": [
+          "b4"
+        ]
+      },
+      {
+        "box_id": "b29",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Daniel F. Little. 42 Executive Vice President and Chief Administrative Officer",
+        "overlaps_with": [
+          "b6"
+        ]
+      }
+    ]
+  },
+  "30:29.png": {
+    "image_id": 30,
+    "filename": "29.png",
+    "candidate_count": 7,
+    "vlm_candidates": [
+      {
+        "box_id": "b1",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "To enhance the customer's experience through better information and reduced wait times, new touch-screen \"point of sale\" registers and \"personal book\" software will be fully implemented by the end of 2004.",
+        "overlaps_with": [
+          "b10"
+        ]
+      },
+      {
+        "box_id": "b4",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Vanessa Q. Reyes. Alderwood, Lynnwood, Washington",
+        "overlaps_with": [
+          "b11"
+        ]
+      },
+      {
+        "box_id": "b6",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Susan Frad,",
+        "overlaps_with": [
+          "b9"
+        ]
+      },
+      {
+        "box_id": "b8",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "ked in the mailroom. He checked the stockroom, called",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b9",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Susan Frad,",
+        "overlaps_with": [
+          "b6"
+        ]
+      },
+      {
+        "box_id": "b10",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "To enhance the customer's experience through better information and reduced wait times, new touch-screen \"point of sale\" registers and \"personal book\" software will be fully implemented by the end of 2004.",
+        "overlaps_with": [
+          "b1"
+        ]
+      },
+      {
+        "box_id": "b11",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Vanessa Q. Reyes. Alderwood, Lynnwood, Washington",
+        "overlaps_with": [
+          "b4"
+        ]
+      }
+    ]
+  },
+  "31:30.png": {
+    "image_id": 31,
+    "filename": "30.png",
+    "candidate_count": 8,
+    "vlm_candidates": [
+      {
+        "box_id": "b5",
+        "class_name": "Page-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "To Our Shareholders",
+        "overlaps_with": [
+          "b10"
+        ]
+      },
+      {
+        "box_id": "b7",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "1978",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b8",
+        "class_name": "List-item",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "In September 1978, FactSet is founded. 1978 Howard Wille and Charles Snyder leave their Wall Street jobs to build a business, headiquartered in New York, centered on computer-based financial analysis.",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b9",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "FactSet downloading is 1983 upgraded to Lotus 1-2-3.",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b10",
+        "class_name": "Text",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "To Our Shareholders",
+        "overlaps_with": [
+          "b5"
+        ]
+      },
+      {
+        "box_id": "b11",
+        "class_name": "List-item",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "First FactSet client terminal is released, allowing direct access to the Company FactSet report.",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b12",
+        "class_name": "Section-header",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "1981",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b13",
+        "class_name": "Section-header",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "right",
+        "ocr_text": "1983",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "32:31.png": {
+    "image_id": 32,
+    "filename": "31.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "33:32.png": {
+    "image_id": 33,
+    "filename": "32.png",
+    "candidate_count": 8,
+    "vlm_candidates": [
+      {
+        "box_id": "b13",
+        "class_name": "Page-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "center",
+        "ocr_text": "sasol limited group",
+        "overlaps_with": [
+          "b27"
+        ]
+      },
+      {
+        "box_id": "b22",
+        "class_name": "List-item",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "\u2022 Sasol Oil and Gas",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b23",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Subsidiary",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b24",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Classified as \"other group companies \" in the segment report",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b25",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "strategic A distinguishable component of the group engaged in providing similar goods or services that are different to those provided by other strategic business units. The primary strategic business units are business unit",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b26",
+        "class_name": "List-item",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "\u2022Sasol Wax",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b27",
+        "class_name": "Section-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "center",
+        "ocr_text": "sasol limited group",
+        "overlaps_with": [
+          "b13"
+        ]
+      },
+      {
+        "box_id": "b28",
+        "class_name": "List-item",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "\u2022 Sasol Nitro",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "34:33.png": {
+    "image_id": 34,
+    "filename": "33.png",
+    "candidate_count": 3,
+    "vlm_candidates": [
+      {
+        "box_id": "b11",
+        "class_name": "Text",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "To the Board of Directors ABC Bancorp Moultrie, Georgia",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b12",
+        "class_name": "Text",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Report of Independent Registered Public Accounting Firm",
+        "overlaps_with": [
+          "b13"
+        ]
+      },
+      {
+        "box_id": "b13",
+        "class_name": "Page-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Report of Independent Registered Public Accounting Firm",
+        "overlaps_with": [
+          "b12"
+        ]
+      }
+    ]
+  },
+  "35:34.png": {
+    "image_id": 35,
+    "filename": "34.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "36:35.png": {
+    "image_id": 36,
+    "filename": "35.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b9",
+        "class_name": "Section-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Notes to the financial statements",
+        "overlaps_with": [
+          "b11"
+        ]
+      },
+      {
+        "box_id": "b11",
+        "class_name": "Page-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Notes to the financial statements",
+        "overlaps_with": [
+          "b9"
+        ]
+      }
+    ]
+  },
+  "37:36.png": {
+    "image_id": 37,
+    "filename": "36.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b8",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "notes to consolidated financial statements",
+        "overlaps_with": [
+          "b12"
+        ]
+      },
+      {
+        "box_id": "b12",
+        "class_name": "Page-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "notes to consolidated financial statements",
+        "overlaps_with": [
+          "b8"
+        ]
+      }
+    ]
+  },
+  "38:37.png": {
+    "image_id": 38,
+    "filename": "37.png",
+    "candidate_count": 11,
+    "vlm_candidates": [
+      {
+        "box_id": "b10",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "chief financial officer's review",
+        "overlaps_with": [
+          "b20"
+        ]
+      },
+      {
+        "box_id": "b12",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "4. Long-term dliscount rates are determined by reference to the quored governmenr bond rates in South Africa or an extrapolation thereof with maturities approxeimating those of the related long-term liabilties. Discount rates in Europe and the USA are determined by reference to AAA credit-rated b...",
+        "overlaps_with": [
+          "b19"
+        ]
+      },
+      {
+        "box_id": "b13",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "7. Exchange rates are determined as the mid-closing interbank rate of South African banks daily at 16:30 as published by Reuters. The average rate for the year is determined as an arithmetic average of the closing rates for each of the South African business days for the financial year under review.",
+        "overlaps_with": [
+          "b17"
+        ]
+      },
+      {
+        "box_id": "b14",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "3. The derived crude oil pnice is a calculated crude oil price providing an indication of the level of volume weighted white product prices, expressed in terms of a cnude oil price.",
+        "overlaps_with": [
+          "b18"
+        ]
+      },
+      {
+        "box_id": "b15",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "5. Producer Price Index (ppr) infiation rates are detenmined from published government inflation data.",
+        "overlaps_with": [
+          "b21"
+        ]
+      },
+      {
+        "box_id": "b16",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "The economic indicators and variables used in preparing the financial statements are:",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b17",
+        "class_name": "List-item",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "7. Exchange rates are determined as the mid-closing interbank rate of South African banks daily at 16:30 as published by Reuters. The average rate for the year is determined as an arithmetic average of the closing rates for each of the South African business days for the financial year under review.",
+        "overlaps_with": [
+          "b13"
+        ]
+      },
+      {
+        "box_id": "b18",
+        "class_name": "List-item",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "3. The derived crude oil pnice is a calculated crude oil price providing an indication of the level of volume weighted white product prices, expressed in terms of a cnude oil price.",
+        "overlaps_with": [
+          "b14"
+        ]
+      },
+      {
+        "box_id": "b19",
+        "class_name": "List-item",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "4. Long-term dliscount rates are determined by reference to the quored governmenr bond rates in South Africa or an extrapolation thereof with maturities approxeimating those of the related long-term liabilties. Discount rates in Europe and the USA are determined by reference to AAA credit-rated b...",
+        "overlaps_with": [
+          "b12"
+        ]
+      },
+      {
+        "box_id": "b20",
+        "class_name": "Page-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "chief financial officer's review",
+        "overlaps_with": [
+          "b10"
+        ]
+      },
+      {
+        "box_id": "b21",
+        "class_name": "List-item",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "center",
+        "ocr_text": "5. Producer Price Index (ppr) infiation rates are detenmined from published government inflation data.",
+        "overlaps_with": [
+          "b15"
+        ]
+      }
+    ]
+  },
+  "39:38.png": {
+    "image_id": 39,
+    "filename": "38.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "40:39.png": {
+    "image_id": 40,
+    "filename": "39.png",
+    "candidate_count": 12,
+    "vlm_candidates": [
+      {
+        "box_id": "b43",
+        "class_name": "Text",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Greece Athens",
+        "overlaps_with": [
+          "b58"
+        ]
+      },
+      {
+        "box_id": "b49",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Venezuela Caracas",
+        "overlaps_with": [
+          "b55"
+        ]
+      },
+      {
+        "box_id": "b51",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Abu Dhabi Dubai",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b52",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Germany",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b53",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Canada",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b54",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Argentina",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b55",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Venezuela",
+        "overlaps_with": [
+          "b49"
+        ]
+      },
+      {
+        "box_id": "b56",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "France",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b57",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Spain",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b58",
+        "class_name": "Section-header",
+        "vertical_position": "bottom_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Greece",
+        "overlaps_with": [
+          "b43"
+        ]
+      },
+      {
+        "box_id": "b59",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "South Africa",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b60",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "Sweden",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "41:40.png": {
+    "image_id": 41,
+    "filename": "40.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "42:41.png": {
+    "image_id": 42,
+    "filename": "41.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b3",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "43:42.png": {
+    "image_id": 43,
+    "filename": "42.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "44:43.png": {
+    "image_id": 44,
+    "filename": "43.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b4",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "From a steaming hot Latte at our Ebar to a day of pampering at the Spa, Nordstrom is a great place to shop \u2014 and unwind.",
+        "overlaps_with": [
+          "b6"
+        ]
+      },
+      {
+        "box_id": "b6",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "From a steaming hot Latte at our Ebar to a day of pampering at the Spa, Nordstrom is a great place to shop \u2014 and unwind.",
+        "overlaps_with": [
+          "b4"
+        ]
+      }
+    ]
+  },
+  "45:44.png": {
+    "image_id": 45,
+    "filename": "44.png",
+    "candidate_count": 0,
+    "vlm_candidates": []
+  },
+  "46:45.png": {
+    "image_id": 46,
+    "filename": "45.png",
+    "candidate_count": 3,
+    "vlm_candidates": [
+      {
+        "box_id": "b16",
+        "class_name": "Picture",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "5.36 2001 2000 4.40 5.42 1999 6.76 1998",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b17",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "RETURN ON COMMON EQUITY (In Percent)",
+        "overlaps_with": []
+      },
+      {
+        "box_id": "b18",
+        "class_name": "Page-footer",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "5.42",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "47:46.png": {
+    "image_id": 47,
+    "filename": "46.png",
+    "candidate_count": 2,
+    "vlm_candidates": [
+      {
+        "box_id": "b5",
+        "class_name": "Section-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Notes to Consolidated Financial Statements",
+        "overlaps_with": [
+          "b7"
+        ]
+      },
+      {
+        "box_id": "b7",
+        "class_name": "Page-header",
+        "vertical_position": "top_margin",
+        "horizontal_position": "left",
+        "ocr_text": "Notes to Consolidated Financial Statements",
+        "overlaps_with": [
+          "b5"
+        ]
+      }
+    ]
+  },
+  "48:47.png": {
+    "image_id": 48,
+    "filename": "47.png",
+    "candidate_count": 4,
+    "vlm_candidates": [
+      {
+        "box_id": "b8",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Maintaining a thorough vigil .. . A Sasol Olefins E Surfactants employee monitors the temperature of vapour coming from the deodorisation column in the new esterification line at Witten, Germany. This unit removes residual fatty acids and undesirable odours and tastes.",
+        "overlaps_with": [
+          "b11"
+        ]
+      },
+      {
+        "box_id": "b9",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "chief executive's review of operations",
+        "overlaps_with": [
+          "b10"
+        ]
+      },
+      {
+        "box_id": "b10",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "center",
+        "ocr_text": "chief executive's review of operations",
+        "overlaps_with": [
+          "b9"
+        ]
+      },
+      {
+        "box_id": "b11",
+        "class_name": "Caption",
+        "vertical_position": "body",
+        "horizontal_position": "right",
+        "ocr_text": "Maintaining a thorough vigil .. . A Sasol Olefins E Surfactants employee monitors the temperature of vapour coming from the deodorisation column in the new esterification line at Witten, Germany. This unit removes residual fatty acids and undesirable odours and tastes.",
+        "overlaps_with": [
+          "b8"
+        ]
+      }
+    ]
+  },
+  "49:48.png": {
+    "image_id": 49,
+    "filename": "48.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b5",
+        "class_name": "Section-header",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "Contingent rentals",
+        "overlaps_with": []
+      }
+    ]
+  },
+  "50:49.png": {
+    "image_id": 50,
+    "filename": "49.png",
+    "candidate_count": 1,
+    "vlm_candidates": [
+      {
+        "box_id": "b4",
+        "class_name": "Text",
+        "vertical_position": "body",
+        "horizontal_position": "left",
+        "ocr_text": "for the year ended 30 June",
+        "overlaps_with": []
+      }
+    ]
+  }
+}

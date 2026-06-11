@@ -30,29 +30,16 @@ class OCRExtractor:
         if self._engine is None:
             from paddleocr import PaddleOCR
 
-            try:
-                self._engine = PaddleOCR(
-                    use_angle_cls=self.use_angle_cls,
-                    lang=self.lang,
-                    show_log=False,
-                )
-            except ValueError as exc:
-                if "Unknown argument: show_log" not in str(exc):
-                    raise
-                self._engine = PaddleOCR(
-                    use_angle_cls=self.use_angle_cls,
-                    lang=self.lang,
-                )
+            self._engine = _build_paddleocr(
+                PaddleOCR,
+                lang=self.lang,
+                use_angle_cls=self.use_angle_cls,
+            )
         return self._engine
 
     def extract_page(self, page: PageImage) -> list[OCRLine]:
         engine = self._get_engine()
-        try:
-            result = engine.ocr(page.image, cls=self.use_angle_cls)
-        except TypeError as exc:
-            if "unexpected keyword argument 'cls'" not in str(exc):
-                raise
-            result = engine.ocr(page.image)
+        result = _run_paddleocr(engine, page.image, use_angle_cls=self.use_angle_cls)
         lines: list[OCRLine] = []
 
         if not result:
@@ -83,6 +70,57 @@ class OCRExtractor:
         for page in pages:
             all_lines.extend(self.extract_page(page))
         return all_lines
+
+
+def _build_paddleocr(paddleocr_cls: type, lang: str, use_angle_cls: bool) -> PaddleOCR:
+    configs = [
+        {
+            "lang": lang,
+            "use_doc_orientation_classify": False,
+            "use_doc_unwarping": False,
+            "use_textline_orientation": False,
+            "device": "cpu",
+        },
+        {
+            "lang": lang,
+            "use_angle_cls": use_angle_cls,
+            "use_gpu": False,
+            "show_log": False,
+        },
+        {
+            "lang": lang,
+            "use_angle_cls": use_angle_cls,
+            "show_log": False,
+        },
+        {
+            "lang": lang,
+            "use_angle_cls": use_angle_cls,
+        },
+    ]
+    last_error: Exception | None = None
+    for config in configs:
+        try:
+            return paddleocr_cls(**config)
+        except (TypeError, ValueError) as exc:
+            if "Unknown argument" not in str(exc) and "unexpected keyword" not in str(exc):
+                raise
+            last_error = exc
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("No PaddleOCR configuration was attempted")
+
+
+def _run_paddleocr(engine: Any, image: Any, use_angle_cls: bool) -> Any:
+    predict = getattr(engine, "predict", None)
+    if callable(predict):
+        return predict(image)
+
+    try:
+        return engine.ocr(image, cls=use_angle_cls)
+    except TypeError as exc:
+        if "unexpected keyword argument 'cls'" not in str(exc):
+            raise
+        return engine.ocr(image)
 
 
 def median_line_height(lines: list[OCRLine]) -> float:

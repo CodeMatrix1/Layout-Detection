@@ -41,6 +41,7 @@ DOCLAYNET_YOLO_ID_TO_NAME: dict[int, str] = {
 }
 
 DOCLAYOUT_TO_DOCLAYNET: dict[str, str] = {
+    "abandon": "abandon",
     "caption": "Caption",
     "equation": "Formula",
     "figure": "Picture",

@@ -36,12 +36,15 @@ GENERATED_REPORTS = [
     "doclaynet_predictions.json",
     "doclaynet_detector_predictions.json",
     "doclaynet_vlm_class_changes.json",
+    "doclaynet_vlm_candidates.json",
+    "doclaynet_vlm_errors.json",
     "doclaynet_gt_coco.json",
     "doclaynet_metrics.json",
     "doclaynet_confusion.json",
     "DOCLAYNET_LEADERBOARD.md",
     "overlays",
     "overlays_vlm_refinement",
+    "vlm_inputs",
 ]
 
 
@@ -138,6 +141,7 @@ def main() -> None:
     detector = LayoutDetector(
         model_path=det_cfg.get("model_path"),
         conf_threshold=det_cfg.get("conf_threshold", 0.25),
+        iou_threshold=det_cfg.get("iou_threshold", 0.45),
         imgsz=det_cfg.get("imgsz", 1024),
         device=device,
         hf_repo=det_cfg.get("hf_repo"),
@@ -172,6 +176,13 @@ def main() -> None:
     print("  - doclaynet_metrics.json")
     print("  - doclaynet_confusion.json")
     print("  - doclaynet_vlm_class_changes.json")
+    print("  - doclaynet_vlm_candidates.json")
+    print("  - vlm_inputs/images/*_annotated.png")
+    print("  - vlm_inputs/prompts/*_prompt.txt")
+    if result.get("vlm_errors"):
+        print(f"  - doclaynet_vlm_errors.json ({len(result['vlm_errors'])} image(s))")
+    else:
+        print("  - doclaynet_vlm_errors.json")
     print("  - DOCLAYNET_LEADERBOARD.md")
     if not args.no_overlays:
         print("  - overlays/*_boxes.png")

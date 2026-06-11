@@ -1,159 +1,181 @@
-# Layout-Aware PDF Retrieval MVP
+# Document Layout Detection
 
-Lightweight document intelligence pipeline that parses PDFs, extracts OCR text with coordinates, infers simple layout structure, generates chunks (fixed / sentence / layout-aware), embeds them with sentence-transformers, retrieves via FAISS, and benchmarks retrieval quality.
+Python toolkit for **document layout region detection** on scanned pages and PDFs. The primary workflow runs **DocLayout-YOLO** on the [DocLayNet](https://ds4sd.github.io/icdar23-doclaynet/) benchmark, applies optional deterministic and VLM-based refinement, and reports **COCO mAP** metrics used on the ICDAR leaderboard.
 
-## Scope (MVP)
+## What this project does
 
-| In scope | Out of scope |
-|----------|----------------|
-| PDF parsing | VLM extraction |
-| PaddleOCR | LiteLLM, agents |
-| DocLayout-YOLO (pretrained) + heuristics fallback | DOCX/PPTX, Streamlit |
-| DocLayNet mAP evaluation | MLflow, cloud deploy |
-| 3 chunking strategies | Detector training (DocSynth) |
-| FAISS retrieval | VLM extraction |
+```
+Page image (or rendered PDF page)
+  → DocLayout-YOLO inference
+  → Deterministic refinement (clamp, nested same-class suppression)
+  → Optional VLM refinement (overlap / low-confidence candidates)
+  → COCO detections + overlays + metrics
+```
+
+| In scope | Out of scope (for now) |
+|----------|------------------------|
+| DocLayout-YOLO inference | Retrieval / RAG |
+| DocLayNet mAP evaluation | Chunking benchmarks |
+| Deterministic box refinement | Detector training |
+| Optional VLM class correction | Cloud deployment |
+| OCR context for VLM candidates | DOCX / PPTX parsers |
 
 ## Stack
 
-Python · PyMuPDF · PaddleOCR · DocLayout-YOLO · OpenCV · sentence-transformers · FAISS · pycocotools
+Python · DocLayout-YOLO · OpenCV · PaddleOCR (optional, for VLM OCR context) · PyMuPDF (PDF pages) · pycocotools
 
-## Pipeline
+## Quick start
 
-```
-PDF → Render pages → OCR ─┐
-                          ├→ Layout blocks (YOLO or heuristics) → Chunking
-     Page images → YOLO ─┘
-  → Embeddings → FAISS retrieval → Benchmark
-```
-
-## Layout detection (Path A)
-
-**DocLayout-YOLO** (`layout.backend: yolo` in `config/default.yaml`) detects regions; OCR lines are assigned by bbox IoU.
+### 1. Install
 
 ```bash
+cd RAG-project
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+# source .venv/bin/activate     # Linux / macOS
+pip install -r requirements.txt
 pip install doclayout-yolo huggingface_hub pycocotools
+```
+
+On Windows, if `pycocotools` fails: `pip install pycocotools-windows`.
+
+### 2. Download model weights
+
+```bash
 python scripts/download_model_weights.py
 ```
 
-Set `layout.backend: heuristic` to use geometry-only layout (no torch).
+Weights default to `juliozhao/DocLayout-YOLO-DocLayNet-Docsynth300K_pretrained` (see `config/default.yaml`).
 
-## DocLayNet benchmark & leaderboard metrics
-
-Downloads YOLO-format [doclayout-yolo-DocLayNet](https://huggingface.co/datasets/juliozhao/doclayout-yolo-DocLayNet) and evaluates **COCO mAP @ IoU 0.50:0.95** and **AP50** (same as [ICDAR 2023 DocLayNet](https://ds4sd.github.io/icdar23-doclaynet/task/)).
+### 3. Download DocLayNet eval data
 
 ```bash
-# Download val/train images + labels (~several GB)
 python scripts/download_doclaynet.py
-
-# Run detection eval (adjust --max-samples; use --device cuda:0 if available)
-python scripts/run_doclaynet_eval.py --data-dir data/doclaynet --max-samples 50
 ```
 
-Outputs in `reports/doclaynet/`:
+This materializes a YOLO-format val split under `data/doclaynet/`.
 
-| File | Content |
-|------|---------|
-| `doclaynet_metrics.json` | mAP, AP50, per-class AP |
-| `DOCLAYNET_LEADERBOARD.md` | Your scores vs DocLayout-YOLO paper references |
-| `doclaynet_predictions.json` | COCO-format detections |
+### 4. Run detection evaluation
 
-**Reference scores** (DocLayout-YOLO on DocLayNet, from paper): mAP **79.7%**, AP50 **93.4%** (Docsynth-pretrained). Use `juliozhao/DocLayout-YOLO-DocLayNet-Docsynth300K_pretrained` weights in config for closer comparison.
+```bash
+python scripts/run_doclaynet_eval.py --data-dir data/doclaynet --max-samples 50 --device cuda:0
+```
 
-Windows: if `pycocotools` fails, try `pip install pycocotools-windows`.
+Use `--device cpu` if no GPU is available. Omit `--max-samples` to evaluate the full split.
+
+Console output includes per-image VLM candidate counts:
+
+```
+  image 1 (0.png): vlm_candidates=1
+  image 2 (1.png): vlm_candidates=1
+  ...
+```
+
+## Configuration
+
+Main settings live in `config/default.yaml`.
+
+| Section | Purpose |
+|---------|---------|
+| `layout.detector` | YOLO weights, confidence/IoU thresholds, image size, device |
+| `layout.refinement` | Deterministic post-processing and VLM candidate selection |
+| `vlm` | Optional vision-language refinement (`enabled: false` captures inputs only) |
+| `ocr` | PaddleOCR settings used when building VLM candidate text context |
+| `doclaynet` | Default data directory, split, and sample cap |
+
+**Detector backend:** set `layout.backend: yolo` (default). Set `layout.backend: heuristic` for geometry-only layout from OCR lines (no torch).
+
+**VLM null step:** with `layout.refinement.enabled: true` and `vlm.enabled: false`, the pipeline still selects VLM candidates, writes annotated inputs under `reports/doclaynet/vlm_inputs/`, and skips API calls.
+
+## Evaluation outputs
+
+Reports are written to `reports/doclaynet/` (cleared on each eval run unless `--no-clear`).
+
+| File / folder | Content |
+|---------------|---------|
+| `doclaynet_metrics.json` | mAP @ IoU 0.50:0.95, AP50, annotation counts |
+| `DOCLAYNET_LEADERBOARD.md` | Your scores vs published DocLayout-YOLO references |
+| `doclaynet_predictions.json` | Refined COCO-format detections |
+| `doclaynet_detector_predictions.json` | Raw detector output (before refinement) |
+| `doclaynet_confusion.json` | Matched GT vs predicted class pairs (IoU ≥ 0.5) |
+| `doclaynet_vlm_candidates.json` | Per-image slim VLM candidate records |
+| `doclaynet_vlm_class_changes.json` | Class flips / removals applied by VLM |
+| `doclaynet_vlm_errors.json` | Per-image refinement failures |
+| `overlays/` | Detector boxes drawn on each page |
+| `overlays_vlm_refinement/` | Boxes after refinement |
+| `vlm_inputs/images/` | Full-page images with all boxes; candidates labelled |
+| `vlm_inputs/prompts/` | System + user prompts for each VLM call |
+
+### VLM candidate JSON shape
+
+Each image entry in `doclaynet_vlm_candidates.json` looks like:
+
+```json
+{
+  "image_id": 17,
+  "filename": "16.png",
+  "candidate_count": 2,
+  "vlm_candidates": [
+    {
+      "box_id": "b17",
+      "class_name": "Section-header",
+      "vertical_position": "top_margin",
+      "horizontal_position": "left",
+      "ocr_text": "ABC BANCORP SUBSIDIARY BANKS",
+      "overlaps_with": ["b13"]
+    }
+  ]
+}
+```
+
+## Detection pipeline (detail)
+
+1. **Inference** — DocLayout-YOLO predicts DocLayNet classes (Caption, Text, Table, Picture, …) with bounding boxes.
+2. **Deterministic refinement** — clamp boxes to page bounds; remove nested same-class duplicates above a containment threshold.
+3. **VLM candidate selection** — flag boxes that overlap another region (IoU ≥ `vlm_cluster_iou_threshold`) or fall below `vlm_low_confidence_threshold`; expand overlap partners transitively.
+4. **Optional VLM call** — send full-page image + candidate metadata; apply allowed class flips and overlap-gated removals.
+5. **Metrics** — convert predictions to COCO format and compute mAP with `pycocotools`.
+
+Reference scores (DocLayout-YOLO, Docsynth-pretrained on DocLayNet): **mAP 79.7%**, **AP50 93.4%**.
+
+## PDF detection (secondary)
+
+You can run layout detection on local PDFs (render → detect → optional refinement):
+
+```bash
+python scripts/run_pipeline.py data/pdfs/sample.pdf --viz
+```
+
+This writes structured output under `outputs/` and optional overlay PNGs. The PDF path shares the same detector and refinement modules as the DocLayNet eval; it is useful for spot-checking boxes on real documents.
 
 ## Project layout
 
 ```
 RAG-project/
-├── ARCHITECTURE.md          # component boundaries and artifact contracts
+├── ARCHITECTURE.md           # module boundaries and artifact contracts
 ├── config/default.yaml
 ├── data/
-│   ├── pdfs/                 # input PDFs
-│   └── benchmark/queries.json
+│   ├── doclaynet/            # eval images + YOLO labels
+│   └── pdfs/                 # optional local PDFs
 ├── scripts/
-│   ├── create_sample_data.py
-│   ├── run_pipeline.py
-│   ├── run_benchmark.py
-│   ├── generate_report.py
 │   ├── download_doclaynet.py
 │   ├── download_model_weights.py
-│   └── run_doclaynet_eval.py
+│   ├── run_doclaynet_eval.py
+│   ├── build_doclaynet_ideal_boxes.py
+│   └── run_pipeline.py       # PDF render + detect (optional)
 ├── src/layout_pdf_rag/       # core package
-├── reports/                  # CSV + markdown report
-└── outputs/                  # pipeline JSON, optional overlays
+└── reports/doclaynet/        # eval metrics, overlays, VLM inputs
 ```
 
-See `ARCHITECTURE.md` for the production-pipeline structure, inspired by
-`CyberRik/pokemon`: core modules in `src/`, thin command adapters in `scripts/`,
-stable generated artifacts in `outputs/` and `reports/`, and contract-focused
-validation.
+See `ARCHITECTURE.md` for module responsibilities, data contracts, and extension rules.
 
-## Setup
+## Other scripts
 
-```bash
-cd RAG-project
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-pip install -r requirements.txt
-pip install tabulate          # for markdown tables in reports
-```
-
-**Note:** PaddleOCR + PaddlePaddle are large. On first run, models download automatically. GPU is optional (`faiss-cpu` is used by default).
-
-## Quick start
-
-```bash
-# 1. Sample PDFs + benchmark queries
-python scripts/create_sample_data.py
-
-# 2. Process PDFs (optional bbox overlays)
-python scripts/run_pipeline.py data/pdfs/*.pdf --viz
-
-# 3. Run benchmark
-python scripts/run_benchmark.py
-
-# 4. Markdown comparison report
-python scripts/generate_report.py
-```
-
-Outputs:
-
-- `reports/retrieval_comparison.csv` — Top-1 / Top-3 by chunking method
-- `reports/layout_metrics.csv` — mean IoU, reading-order quality
-- `reports/RETRIEVAL_COMPARISON_REPORT.md` — human-readable summary
-
-## Chunking methods
-
-| Method | Description |
-|--------|-------------|
-| `fixed` | Character windows with overlap |
-| `sentence` | Sentence groups up to max length |
-| `layout_aware` | Blocks from heading/paragraph heuristics; merge adjacent paragraphs |
-
-## Layout heuristics
-
-- **Headings:** taller line height vs page median
-- **Paragraphs:** vertical gap + horizontal alignment
-- **Reading order:** sort by page, y, then x
-
-## Benchmarking
-
-**Retrieval:** Top-1 and Top-3 accuracy against `data/benchmark/queries.json` (chunk IDs or text substrings).
-
-**Layout:** greedy bbox IoU and reading-order agreement vs a reference ordering.
-
-### DocLayNet / custom PDFs
-
-1. Place PDFs in `data/pdfs/`
-2. Add queries to `data/benchmark/queries.json` with `relevant_chunk_ids` or `relevant_text_substrings`
-3. Re-run `run_benchmark.py` and `generate_report.py`
-
-## Success criteria
-
-- [x] PDFs → structured blocks
-- [x] Layout-aware chunks generated
-- [ ] Retrieval improves over fixed chunking (validate on your corpus)
-- [x] Benchmark report produced
+| Script | Purpose |
+|--------|---------|
+| `build_doclaynet_ideal_boxes.py` | Render ground-truth boxes onto DocLayNet images |
+| `download_doclaynet.py` | Fetch labelled val/train subset from HuggingFace |
+| `download_model_weights.py` | Cache DocLayout-YOLO checkpoint locally |
 
 ## License
 
