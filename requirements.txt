@@ -5,26 +5,33 @@ pymupdf==1.24.14
 paddlepaddle==3.0.0
 paddleocr==3.0.0
 opencv-python==4.8.0.76
-sentence-transformers>=2.2.0
-faiss-cpu>=1.7.4
 Pillow>=10.0.0
 pyyaml>=6.0
 tabulate>=0.9.0
 
 # Path A: DocLayout-YOLO layout detection
 doclayout-yolo>=0.0.4
-huggingface_hub==0.24.7
-torch>=2.0.0
-torchvision>=0.15.0
+torch==2.5.1
+torchvision==0.20.1
 
 # Optional local Qwen3-VL refinement through Transformers.
 # OpenRouter VLM refinement uses Python stdlib urllib + OPENROUTER_API_KEY.
 python-dotenv
-transformers==5.10.2
-tokenizers==0.22.2
-accelerate>=1.1.0
-qwen-vl-utils>=0.0.8
+transformers==4.44.2
+accelerate==1.0.1
+huggingface_hub==0.26.2
 
 # DocLayNet benchmark (leaderboard mAP)
 datasets>=2.14.0
 pycocotools>=2.0.7
+
+
+#To Run(Windows)
+# py -3.11 -m venv .venv
+# .venv\Scripts\activate
+# python -m pip install -r requirements.txt
+# for gpu only install: python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+# python scripts/download_model_weights.py
+# python scripts/download_doclaynet.py
+# python scripts/run_doclaynet_eval.py --data-dir data/doclaynet --max-samples 50 --device cpu
+# for gpu: python scripts/run_doclaynet_eval.py --data-dir data/doclaynet --max-samples 50 --device cuda:0
